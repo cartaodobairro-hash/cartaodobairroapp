@@ -52,10 +52,11 @@ function AppPlans() {
     queryKey: ["subscription", customer?.id],
     enabled: !!customer?.id,
     queryFn: async () => {
+      if (!customer?.id) return null;
       const { data, error } = await supabase
         .from("subscriptions")
         .select("*, plans(name, price, period, max_dependents)")
-        .eq("customer_id", customer!.id)
+        .eq("customer_id", customer.id)
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle();
@@ -218,6 +219,29 @@ function AppPlans() {
                   </a>
                 </Button>
               ) : (
+                <div className="space-y-3">
+                  <div className="rounded-lg border-2 border-primary bg-card p-3 text-card-foreground">
+                    <p className="mb-2 text-sm font-bold">Autorização e aceite</p>
+                    <div className="flex items-start gap-3">
+                      <Checkbox
+                        id={`terms-${plan.id}`}
+                        checked={accepted}
+                        onCheckedChange={(v) => setAccepted(v === true)}
+                        className="mt-0.5 size-6 shrink-0"
+                        aria-label={`Aceitar termos de uso do plano ${plan.name}`}
+                      />
+                      <label htmlFor={`terms-${plan.id}`} className="min-w-0 cursor-pointer text-sm leading-6">
+                        Li e aceito os{" "}
+                        <Link to="/termos" className="font-semibold underline underline-offset-2">
+                          termos de uso
+                        </Link>{" "}
+                        e a{" "}
+                        <Link to="/privacidade" className="font-semibold underline underline-offset-2">
+                          política de privacidade
+                        </Link>.
+                      </label>
+                    </div>
+                  </div>
                 <Button
                   className="w-full"
                   disabled={busyId !== null}
@@ -225,26 +249,12 @@ function AppPlans() {
                 >
                   {busyId === plan.id ? "Processando..." : "Escolher plano"}
                 </Button>
+                </div>
               )
             }
           />
         ))}
       </div>
-
-      <label className="mt-4 flex items-start gap-2 rounded-xl border border-border bg-card p-3 text-sm shadow-card">
-        <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} />
-        <span>
-          Li e aceito os{" "}
-          <Link to="/termos" className="underline">
-            termos de uso
-          </Link>{" "}
-          e a{" "}
-          <Link to="/privacidade" className="underline">
-            política de privacidade
-          </Link>
-          .
-        </span>
-      </label>
 
       <h2 className="mb-3 mt-8 text-sm font-bold uppercase tracking-wide text-muted-foreground">
         Comparação dos planos

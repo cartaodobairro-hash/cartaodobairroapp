@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Destacar o aceite dos termos junto ao botão de cada plano em /app/planos; aceite e visual conferidos no celular e computador, sem iniciar cobranças
+
 - [x] Otimizar uploads de imagens, carregamento sob demanda e cache de mídia; compressão medida no navegador e imagem pública real validada
 
 - [x] Configurar infraestrutura e modelos de e-mail para cartaodobairro.online; seis modelos renderizados e rotas verificadas, envio aguarda verificação de DNS
