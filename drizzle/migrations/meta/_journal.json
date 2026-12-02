@@ -127,6 +127,13 @@
       "when": 1795109940021,
       "tag": "0017_partner_moderation_allow_rating_trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796239766327,
+      "tag": "0018_announcements",
+      "breakpoints": true
     }
   ]
 }

@@ -21,6 +21,7 @@ export type Database = {
           role: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -35,12 +36,44 @@ export type Database = {
         }
         Relationships: []
       }
+      announcements: {
+        Row: {
+          audience: string
+          created_at: string
+          created_by: string | null
+          id: string
+          message: string
+          recipients: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          message: string
+          recipients?: number
+          title: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          message?: string
+          recipients?: number
+          title?: string
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           key: string
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -62,6 +95,7 @@ export type Database = {
           module: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -99,6 +133,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           clicks?: number
@@ -162,6 +197,7 @@ export type Database = {
           updated_at: string
           usage_limit: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -218,6 +254,7 @@ export type Database = {
           purchase_amount: number | null
           used_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_saved?: number
           benefit_id?: string | null
@@ -300,6 +337,7 @@ export type Database = {
           qr_token: string
           status: Database["public"]["Enums"]["card_status"]
         }
+        ComputedFields: never
         Insert: {
           card_number: string
           created_at?: string
@@ -340,6 +378,7 @@ export type Database = {
           reference_month: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -370,6 +409,7 @@ export type Database = {
           type: Database["public"]["Enums"]["cash_flow_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -414,6 +454,7 @@ export type Database = {
           type: Database["public"]["Enums"]["cash_flow_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category_id?: string | null
@@ -501,6 +542,7 @@ export type Database = {
           sort_order: number
           status: Database["public"]["Enums"]["generic_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           icon?: string
@@ -544,6 +586,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cep?: string | null
           city?: string | null
@@ -619,6 +662,7 @@ export type Database = {
           removed_at: string | null
           status: Database["public"]["Enums"]["generic_status"]
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           birth_date?: string | null
@@ -671,6 +715,7 @@ export type Database = {
           status: Database["public"]["Enums"]["generic_status"]
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           can_manage_benefits?: boolean
           can_validate?: boolean
@@ -718,6 +763,7 @@ export type Database = {
           partner_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -752,6 +798,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           card_usage_id?: string | null
           created_at?: string
@@ -798,6 +845,7 @@ export type Database = {
           viewed_at: string
           viewer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           partner_id: string
@@ -855,6 +903,7 @@ export type Database = {
           website: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           cep?: string | null
@@ -952,6 +1001,7 @@ export type Database = {
           subscription_id: string | null
           transaction_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -1006,6 +1056,7 @@ export type Database = {
           sort_order: number
           status: Database["public"]["Enums"]["generic_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1051,6 +1102,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           cpf?: string | null
@@ -1092,6 +1144,7 @@ export type Database = {
           status: Database["public"]["Enums"]["generic_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           card_usage_id?: string | null
           comment?: string | null
@@ -1141,6 +1194,7 @@ export type Database = {
           seller_id: string
           status: Database["public"]["Enums"]["commission_status"]
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -1191,6 +1245,7 @@ export type Database = {
           target: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           achieved?: number
           end_date?: string | null
@@ -1246,6 +1301,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"]
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           birth_date?: string | null
@@ -1331,6 +1387,7 @@ export type Database = {
           status: Database["public"]["Enums"]["payment_status"]
           subscription_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           commission_amount?: number
@@ -1412,6 +1469,7 @@ export type Database = {
           user_id: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           bank_account?: string | null
           bank_branch?: string | null
@@ -1470,17 +1528,18 @@ export type Database = {
           created_by: string | null
           email: string
           name: string
-          permissions: Json
+          permissions: NonNullable<Json>
           status: Database["public"]["Enums"]["generic_status"]
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
           email: string
           name: string
-          permissions?: Json
+          permissions?: NonNullable<Json>
           status?: Database["public"]["Enums"]["generic_status"]
           updated_at?: string
           user_id: string
@@ -1490,7 +1549,7 @@ export type Database = {
           created_by?: string | null
           email?: string
           name?: string
-          permissions?: Json
+          permissions?: NonNullable<Json>
           status?: Database["public"]["Enums"]["generic_status"]
           updated_at?: string
           user_id?: string
@@ -1510,6 +1569,7 @@ export type Database = {
           status: Database["public"]["Enums"]["generic_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -1562,6 +1622,7 @@ export type Database = {
           subject: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           category?: string
@@ -1591,6 +1652,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1654,7 +1716,10 @@ export type Database = {
         Args: { _subscription_id: string }
         Returns: boolean
       }
-      generate_card_number: { Args: never; Returns: string }
+      generate_card_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_partner_view_stats: {
         Args: { _partner_id: string }
         Returns: {
@@ -1686,7 +1751,14 @@ export type Database = {
       owns_partner: { Args: { _partner_id: string }; Returns: boolean }
       owns_seller: { Args: { _seller_id: string }; Returns: boolean }
       record_partner_view: { Args: { _partner_id: string }; Returns: undefined }
-      send_payment_reminders: { Args: never; Returns: number }
+      send_announcement: {
+        Args: { _audience: string; _message: string; _title: string }
+        Returns: number
+      }
+      send_payment_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       staff_can: { Args: { _edit: boolean; _module: string }; Returns: boolean }
       submit_attendance_review: {
         Args: { _comment?: string; _rating: number; _usage_id: string }

@@ -65,3 +65,4 @@
 
 - [x] Adicionar botão "Conversar no WhatsApp" na ficha e na lista administrativa de clientes
 - [x] Configurar WhatsApp oficial de suporte 5591980609281 no suporte do app, tela de acesso suspenso e Conta
+- [x] Comunicados no app (sem push externo): admin envia para clientes/parceiros; parceiros têm aba Avisos

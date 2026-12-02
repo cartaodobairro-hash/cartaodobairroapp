@@ -3,6 +3,7 @@ import {
   Building2,
   CreditCard,
   Images,
+  Megaphone,
   LayoutDashboard,
   ChartNoAxesCombined,
   LifeBuoy,
@@ -32,6 +33,7 @@ const items: (NavItem & { module?: StaffModule })[] = [
     icon: <ChartNoAxesCombined className="size-4" />,
     module: "fluxo",
   },
+  { to: "/admin/comunicados", label: "Comunicados", icon: <Megaphone className="size-4" /> },
   { to: "/admin/suporte", label: "Suporte", icon: <LifeBuoy className="size-4" />, module: "suporte" },
   { to: "/admin/equipe", label: "Equipe", icon: <ShieldCheck className="size-4" />, module: "equipe" },
 ];

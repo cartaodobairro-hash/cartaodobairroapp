@@ -27,6 +27,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminAssinaturasRouteImport } from './routes/_authenticated/admin.assinaturas'
 import { Route as AuthenticatedAdminBannersRouteImport } from './routes/_authenticated/admin.banners'
 import { Route as AuthenticatedAdminCategoriasRouteImport } from './routes/_authenticated/admin.categorias'
+import { Route as AuthenticatedAdminComunicadosRouteImport } from './routes/_authenticated/admin.comunicados'
 import { Route as AuthenticatedAdminEquipeRouteImport } from './routes/_authenticated/admin.equipe'
 import { Route as AuthenticatedAdminFinanceiroRouteImport } from './routes/_authenticated/admin.financeiro'
 import { Route as AuthenticatedAdminFluxoDeCaixaRouteImport } from './routes/_authenticated/admin.fluxo-de-caixa'
@@ -45,6 +46,7 @@ import { Route as AuthenticatedAppPagamentoRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppPlanosRouteImport } from './routes/_authenticated/app.planos'
 import { Route as AuthenticatedAppSuporteRouteImport } from './routes/_authenticated/app.suporte'
 import { Route as AuthenticatedParceiroIndexRouteImport } from './routes/_authenticated/parceiro.index'
+import { Route as AuthenticatedParceiroAvisosRouteImport } from './routes/_authenticated/parceiro.avisos'
 import { Route as AuthenticatedParceiroBeneficiosRouteImport } from './routes/_authenticated/parceiro.beneficios'
 import { Route as AuthenticatedParceiroEquipeRouteImport } from './routes/_authenticated/parceiro.equipe'
 import { Route as AuthenticatedParceiroPerfilRouteImport } from './routes/_authenticated/parceiro.perfil'
@@ -162,6 +164,12 @@ const AuthenticatedAdminCategoriasRoute =
     path: '/categorias',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminComunicadosRoute =
+  AuthenticatedAdminComunicadosRouteImport.update({
+    id: '/comunicados',
+    path: '/comunicados',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminEquipeRoute =
   AuthenticatedAdminEquipeRouteImport.update({
     id: '/equipe',
@@ -263,6 +271,12 @@ const AuthenticatedParceiroIndexRoute =
   AuthenticatedParceiroIndexRouteImport.update({
     id: '/',
     path: '/',
+    getParentRoute: () => AuthenticatedParceiroRoute,
+  } as any)
+const AuthenticatedParceiroAvisosRoute =
+  AuthenticatedParceiroAvisosRouteImport.update({
+    id: '/avisos',
+    path: '/avisos',
     getParentRoute: () => AuthenticatedParceiroRoute,
   } as any)
 const AuthenticatedParceiroBeneficiosRoute =
@@ -425,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
   '/admin/banners': typeof AuthenticatedAdminBannersRoute
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/comunicados': typeof AuthenticatedAdminComunicadosRoute
   '/admin/equipe': typeof AuthenticatedAdminEquipeRoute
   '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/admin/fluxo-de-caixa': typeof AuthenticatedAdminFluxoDeCaixaRoute
@@ -441,6 +456,7 @@ export interface FileRoutesByFullPath {
   '/app/pagamento': typeof AuthenticatedAppPagamentoRoute
   '/app/planos': typeof AuthenticatedAppPlanosRoute
   '/app/suporte': typeof AuthenticatedAppSuporteRoute
+  '/parceiro/avisos': typeof AuthenticatedParceiroAvisosRoute
   '/parceiro/beneficios': typeof AuthenticatedParceiroBeneficiosRoute
   '/parceiro/equipe': typeof AuthenticatedParceiroEquipeRoute
   '/parceiro/perfil': typeof AuthenticatedParceiroPerfilRoute
@@ -482,6 +498,7 @@ export interface FileRoutesByTo {
   '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
   '/admin/banners': typeof AuthenticatedAdminBannersRoute
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/comunicados': typeof AuthenticatedAdminComunicadosRoute
   '/admin/equipe': typeof AuthenticatedAdminEquipeRoute
   '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/admin/fluxo-de-caixa': typeof AuthenticatedAdminFluxoDeCaixaRoute
@@ -497,6 +514,7 @@ export interface FileRoutesByTo {
   '/app/pagamento': typeof AuthenticatedAppPagamentoRoute
   '/app/planos': typeof AuthenticatedAppPlanosRoute
   '/app/suporte': typeof AuthenticatedAppSuporteRoute
+  '/parceiro/avisos': typeof AuthenticatedParceiroAvisosRoute
   '/parceiro/beneficios': typeof AuthenticatedParceiroBeneficiosRoute
   '/parceiro/equipe': typeof AuthenticatedParceiroEquipeRoute
   '/parceiro/perfil': typeof AuthenticatedParceiroPerfilRoute
@@ -544,6 +562,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
   '/_authenticated/admin/banners': typeof AuthenticatedAdminBannersRoute
   '/_authenticated/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/_authenticated/admin/comunicados': typeof AuthenticatedAdminComunicadosRoute
   '/_authenticated/admin/equipe': typeof AuthenticatedAdminEquipeRoute
   '/_authenticated/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/_authenticated/admin/fluxo-de-caixa': typeof AuthenticatedAdminFluxoDeCaixaRoute
@@ -560,6 +579,7 @@ export interface FileRoutesById {
   '/_authenticated/app/pagamento': typeof AuthenticatedAppPagamentoRoute
   '/_authenticated/app/planos': typeof AuthenticatedAppPlanosRoute
   '/_authenticated/app/suporte': typeof AuthenticatedAppSuporteRoute
+  '/_authenticated/parceiro/avisos': typeof AuthenticatedParceiroAvisosRoute
   '/_authenticated/parceiro/beneficios': typeof AuthenticatedParceiroBeneficiosRoute
   '/_authenticated/parceiro/equipe': typeof AuthenticatedParceiroEquipeRoute
   '/_authenticated/parceiro/perfil': typeof AuthenticatedParceiroPerfilRoute
@@ -607,6 +627,7 @@ export interface FileRouteTypes {
     | '/admin/assinaturas'
     | '/admin/banners'
     | '/admin/categorias'
+    | '/admin/comunicados'
     | '/admin/equipe'
     | '/admin/financeiro'
     | '/admin/fluxo-de-caixa'
@@ -623,6 +644,7 @@ export interface FileRouteTypes {
     | '/app/pagamento'
     | '/app/planos'
     | '/app/suporte'
+    | '/parceiro/avisos'
     | '/parceiro/beneficios'
     | '/parceiro/equipe'
     | '/parceiro/perfil'
@@ -664,6 +686,7 @@ export interface FileRouteTypes {
     | '/admin/assinaturas'
     | '/admin/banners'
     | '/admin/categorias'
+    | '/admin/comunicados'
     | '/admin/equipe'
     | '/admin/financeiro'
     | '/admin/fluxo-de-caixa'
@@ -679,6 +702,7 @@ export interface FileRouteTypes {
     | '/app/pagamento'
     | '/app/planos'
     | '/app/suporte'
+    | '/parceiro/avisos'
     | '/parceiro/beneficios'
     | '/parceiro/equipe'
     | '/parceiro/perfil'
@@ -725,6 +749,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/assinaturas'
     | '/_authenticated/admin/banners'
     | '/_authenticated/admin/categorias'
+    | '/_authenticated/admin/comunicados'
     | '/_authenticated/admin/equipe'
     | '/_authenticated/admin/financeiro'
     | '/_authenticated/admin/fluxo-de-caixa'
@@ -741,6 +766,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/pagamento'
     | '/_authenticated/app/planos'
     | '/_authenticated/app/suporte'
+    | '/_authenticated/parceiro/avisos'
     | '/_authenticated/parceiro/beneficios'
     | '/_authenticated/parceiro/equipe'
     | '/_authenticated/parceiro/perfil'
@@ -915,6 +941,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCategoriasRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/comunicados': {
+      id: '/_authenticated/admin/comunicados'
+      path: '/comunicados'
+      fullPath: '/admin/comunicados'
+      preLoaderRoute: typeof AuthenticatedAdminComunicadosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/equipe': {
       id: '/_authenticated/admin/equipe'
       path: '/equipe'
@@ -1039,6 +1072,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/parceiro/'
       preLoaderRoute: typeof AuthenticatedParceiroIndexRouteImport
+      parentRoute: typeof AuthenticatedParceiroRoute
+    }
+    '/_authenticated/parceiro/avisos': {
+      id: '/_authenticated/parceiro/avisos'
+      path: '/avisos'
+      fullPath: '/parceiro/avisos'
+      preLoaderRoute: typeof AuthenticatedParceiroAvisosRouteImport
       parentRoute: typeof AuthenticatedParceiroRoute
     }
     '/_authenticated/parceiro/beneficios': {
@@ -1233,6 +1273,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAssinaturasRoute: typeof AuthenticatedAdminAssinaturasRoute
   AuthenticatedAdminBannersRoute: typeof AuthenticatedAdminBannersRoute
   AuthenticatedAdminCategoriasRoute: typeof AuthenticatedAdminCategoriasRoute
+  AuthenticatedAdminComunicadosRoute: typeof AuthenticatedAdminComunicadosRoute
   AuthenticatedAdminEquipeRoute: typeof AuthenticatedAdminEquipeRoute
   AuthenticatedAdminFinanceiroRoute: typeof AuthenticatedAdminFinanceiroRoute
   AuthenticatedAdminFluxoDeCaixaRoute: typeof AuthenticatedAdminFluxoDeCaixaRoute
@@ -1249,6 +1290,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAssinaturasRoute: AuthenticatedAdminAssinaturasRoute,
   AuthenticatedAdminBannersRoute: AuthenticatedAdminBannersRoute,
   AuthenticatedAdminCategoriasRoute: AuthenticatedAdminCategoriasRoute,
+  AuthenticatedAdminComunicadosRoute: AuthenticatedAdminComunicadosRoute,
   AuthenticatedAdminEquipeRoute: AuthenticatedAdminEquipeRoute,
   AuthenticatedAdminFinanceiroRoute: AuthenticatedAdminFinanceiroRoute,
   AuthenticatedAdminFluxoDeCaixaRoute: AuthenticatedAdminFluxoDeCaixaRoute,
@@ -1295,6 +1337,7 @@ const AuthenticatedAppRouteWithChildren =
   AuthenticatedAppRoute._addFileChildren(AuthenticatedAppRouteChildren)
 
 interface AuthenticatedParceiroRouteChildren {
+  AuthenticatedParceiroAvisosRoute: typeof AuthenticatedParceiroAvisosRoute
   AuthenticatedParceiroBeneficiosRoute: typeof AuthenticatedParceiroBeneficiosRoute
   AuthenticatedParceiroEquipeRoute: typeof AuthenticatedParceiroEquipeRoute
   AuthenticatedParceiroPerfilRoute: typeof AuthenticatedParceiroPerfilRoute
@@ -1305,6 +1348,7 @@ interface AuthenticatedParceiroRouteChildren {
 }
 
 const AuthenticatedParceiroRouteChildren: AuthenticatedParceiroRouteChildren = {
+  AuthenticatedParceiroAvisosRoute: AuthenticatedParceiroAvisosRoute,
   AuthenticatedParceiroBeneficiosRoute: AuthenticatedParceiroBeneficiosRoute,
   AuthenticatedParceiroEquipeRoute: AuthenticatedParceiroEquipeRoute,
   AuthenticatedParceiroPerfilRoute: AuthenticatedParceiroPerfilRoute,
