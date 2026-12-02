@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/shells";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { WhatsappBillingButton } from "@/components/whatsapp-billing-button";
 import { brl, dateBR, firstOf, maskCpf, waLink } from "@/lib/format";
 import { isAdminRole, useRoles } from "@/lib/auth";
 import { deleteCustomerAccount, grantImmediateAccess } from "@/lib/account.functions";
@@ -199,6 +200,13 @@ function AdminCustomers() {
                   <td className="p-3 text-muted-foreground">{dateBR(c.created_at)}</td>
                   <td className="p-3 text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <WhatsappBillingButton
+                        name={p?.name ?? null}
+                        phone={p?.whatsapp || p?.phone || null}
+                        amount={sub?.amount ?? null}
+                        dueDate={sub?.next_due_date ?? null}
+                        status={sub?.status ?? c.status}
+                      />
                       <Button
                         type="button"
                         size="sm"

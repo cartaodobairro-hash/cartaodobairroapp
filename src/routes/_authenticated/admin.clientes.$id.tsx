@@ -16,6 +16,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/shells";
 import { Button } from "@/components/ui/button";
+import { WhatsappBillingButton } from "@/components/whatsapp-billing-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { brl, dateBR, dateTimeBR, firstOf, maskCpf, maskPhone, waLink } from "@/lib/format";
@@ -25,6 +26,14 @@ import { StatusPill } from "./admin.clientes.index";
 
 export const Route = createFileRoute("/_authenticated/admin/clientes/$id")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [
+    { title: "Ficha do cliente | Cartão do Bairro" },
+    { name: "description", content: "Gerencie o cadastro, a assinatura e as cobranças do cliente no Cartão do Bairro." },
+    { property: "og:title", content: "Ficha do cliente | Cartão do Bairro" },
+    { property: "og:description", content: "Gestão administrativa do cadastro, assinatura e cobranças do cliente." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AdminCustomerDetail,
   errorComponent: ({ error }) => (
     <p role="alert" className="text-sm text-destructive">
@@ -502,6 +511,15 @@ function AdminCustomerDetail() {
           >
             <MessageCircle className="size-4" /> Conversar no WhatsApp
           </Button>
+          {isAdmin ? (
+            <WhatsappBillingButton
+              name={profile?.name ?? null}
+              phone={whatsappPhone}
+              amount={subscription?.amount ?? null}
+              dueDate={subscription?.next_due_date ?? null}
+              status={subscription?.status ?? customer.status}
+            />
+          ) : null}
           {isAdmin ? (
             <Button
               size="sm"

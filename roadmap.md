@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Adicionar cobrança por WhatsApp na lista e ficha dos clientes; mensagem e link verificados com acesso administrativo e no celular, sem envio de mensagens
+
 - [x] Destacar o aceite dos termos junto ao botão de cada plano em /app/planos; aceite e visual conferidos no celular e computador, sem iniciar cobranças
 
 - [x] Otimizar uploads de imagens, carregamento sob demanda e cache de mídia; compressão medida no navegador e imagem pública real validada
