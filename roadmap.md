@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Usar link de nova aba e permitir copiar a mensagem de cobrança; cinco testes, compilação automática e cópia real na lista/ficha administrativa validados
+
 - [x] Adicionar cobrança por WhatsApp na lista e ficha dos clientes; mensagem e link verificados com acesso administrativo e no celular, sem envio de mensagens
 
 - [x] Destacar o aceite dos termos junto ao botão de cada plano em /app/planos; aceite e visual conferidos no celular e computador, sem iniciar cobranças

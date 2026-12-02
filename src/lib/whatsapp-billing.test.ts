@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatsappBillingLink } from "./whatsapp-billing";
+import { whatsappBillingLink, whatsappBillingMessage } from "./whatsapp-billing";
 
 describe("WhatsApp billing destination", () => {
   it("opens the customer's Brazilian number, not the company support number", () => {
@@ -18,5 +18,11 @@ describe("WhatsApp billing destination", () => {
   it("disables billing without a valid customer phone", () => {
     expect(whatsappBillingLink({ phone: "123" })).toBe("");
     expect(whatsappBillingLink({ phone: null })).toBe("");
+  });
+  it("shares the full billing data between the link and clipboard, including without a phone", () => {
+    const contact = { name: "Ana", phone: "91999991234", amount: 9.9, dueDate: "2026-12-02" };
+    const linkedMessage = new URL(whatsappBillingLink(contact)).searchParams.get("text");
+    expect(linkedMessage).toBe(whatsappBillingMessage(contact));
+    expect(whatsappBillingMessage({ ...contact, phone: null })).toBe(linkedMessage);
   });
 });
