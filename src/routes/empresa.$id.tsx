@@ -57,7 +57,9 @@ function PartnerPage() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    void supabase.rpc("record_partner_view", { _partner_id: id });
+    supabase.rpc("record_partner_view", { _partner_id: id }).then(({ error }) => {
+      if (error) console.warn("record_partner_view", error.message);
+    });
   }, [id, user?.id]);
 
   const { data: partner, isLoading } = useQuery({
