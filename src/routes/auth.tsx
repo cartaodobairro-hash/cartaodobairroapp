@@ -84,6 +84,8 @@ function AuthPage() {
       navigate({ to: "/admin" });
     } else if (roles.includes("partner")) {
       navigate({ to: "/parceiro" });
+    } else if (roles.includes("employee")) {
+      navigate({ to: "/parceiro/validar" });
     } else if (roles.includes("seller")) {
       navigate({ to: "/vendedor" });
     } else {

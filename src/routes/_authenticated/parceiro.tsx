@@ -1,4 +1,5 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Navigate, Outlet, useLocation } from "@tanstack/react-router";
+import { useWorkplace } from "@/lib/auth";
 import { BadgePercent, Bell, CreditCard, Sparkles, BarChart3, LayoutDashboard, QrCode, ShoppingBag, Store, Users } from "lucide-react";
 import { PanelShell, type NavItem } from "@/components/shells";
 
@@ -17,9 +18,27 @@ const items: NavItem[] = [
 
 export const Route = createFileRoute("/_authenticated/parceiro")({
   staticData: { sitemap: false },
-  component: () => (
+  component: PartnerLayout,
+});
+
+const employeeItems = items.filter((i) => i.to === "/parceiro/validar" || i.to === "/parceiro/vendas");
+
+function PartnerLayout() {
+  const { isLoading, isOwner, employee, partner } = useWorkplace();
+  const { pathname } = useLocation();
+  if (isLoading) return null;
+  if (!isOwner && employee) {
+    const allowed = pathname.startsWith("/parceiro/validar") || pathname.startsWith("/parceiro/vendas");
+    if (!allowed) return <Navigate to="/parceiro/validar" />;
+    return (
+      <PanelShell title={partner?.trade_name ?? "Equipe"} items={employeeItems}>
+        <Outlet />
+      </PanelShell>
+    );
+  }
+  return (
     <PanelShell title="Parceiro" items={items}>
       <Outlet />
     </PanelShell>
-  ),
-});
+  );
+}

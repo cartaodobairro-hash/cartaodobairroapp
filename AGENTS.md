@@ -30,3 +30,4 @@
 - Partner profile views are written only through the record_partner_view RPC (skips owner, dedupes 30 min) and read through get_partner_view_stats (owner/admin/staff), so the raw views table stays unreadable to clients.
 - Partner counter sales reuse the seller model: a partner gets one sellers row on their own user_id (plus the seller role) via enablePartnerSales, and shared seller UI lives in src/components/seller so both panels stay in sync.
 - Administrative WhatsApp billing uses a shared button and message builder pointing to the customer's authenticated payment page; reminders never create checkout orders or modify payments.
+- Partner team members get their own login (employee role, linked via employees.user_id) created only by the owning partner through partner-team.functions; selling reuses a per-employee sellers row so commissions and RLS follow the seller model. The /parceiro layout limits employees to Validar and Vendas.

@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Store } from "lucide-react";
-import { usePartner, useSeller } from "@/lib/auth";
+import { useSeller, useWorkplace } from "@/lib/auth";
 import { enablePartnerSales } from "@/lib/partner-sales.functions";
 import { PageHeader } from "@/components/shells";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/parceiro/vendas")({
 });
 
 function PartnerSales() {
-  const { data: partner } = usePartner();
+  const { partner, isOwner } = useWorkplace();
   const { data: seller, isLoading } = useSeller();
   const enable = useServerFn(enablePartnerSales);
   const queryClient = useQueryClient();
@@ -53,6 +53,15 @@ function PartnerSales() {
   }
 
   if (isLoading) return <p className="text-sm text-muted-foreground">Carregando...</p>;
+
+  if (!seller && !isOwner) {
+    return (
+      <div>
+        <PageHeader title="Vendas / Balcão" />
+        <p className="text-sm text-muted-foreground">As vendas ainda não foram liberadas para você. Peça ao responsável do estabelecimento.</p>
+      </div>
+    );
+  }
 
   if (!seller) {
     return (
@@ -79,7 +88,7 @@ function PartnerSales() {
     return (
       <div>
         <PageHeader title="Vendas / Balcão" />
-        <p className="text-sm text-muted-foreground">Sua área de vendas está desativada. Fale com a administração.</p>
+        <p className="text-sm text-muted-foreground">Sua área de vendas está desativada. {isOwner ? "Fale com a administração." : "Fale com o responsável do estabelecimento."}</p>
       </div>
     );
   }

@@ -108,6 +108,38 @@ export function usePartner() {
   });
 }
 
+/**
+ * Estabelecimento em que o usuário atua: como dono (partner) ou como
+ * colaborador com login próprio (employee).
+ */
+export function useWorkplace() {
+  const { user } = useAuth();
+  const owner = usePartner();
+  const employee = useQuery({
+    queryKey: ["my-employee", user?.id],
+    enabled: !!user && owner.isSuccess && !owner.data,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("employees")
+        .select("id, name, status, can_validate, partner_id, partners(id, trade_name, status)")
+        .eq("user_id", user!.id)
+        .eq("status", "ativo")
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+  const isLoading = owner.isLoading || (!owner.data && employee.isLoading);
+  if (owner.data) return { isLoading, isOwner: true, partner: owner.data, employee: null };
+  const emp = employee.data;
+  return {
+    isLoading,
+    isOwner: false,
+    partner: emp?.partners ? { id: emp.partner_id, trade_name: emp.partners.trade_name, status: emp.partners.status } : null,
+    employee: emp ?? null,
+  };
+}
+
 export function useSeller() {
   const { user } = useAuth();
   return useQuery({

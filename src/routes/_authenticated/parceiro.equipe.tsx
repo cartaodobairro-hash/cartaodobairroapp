@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { maskCpf, maskPhone } from "@/lib/format";
+import { useServerFn } from "@tanstack/react-start";
+import { PasswordInput } from "@/components/ui/password-input";
+import { createEmployeeAccess, deactivateEmployee, listEmployeeSales, setEmployeeSales } from "@/lib/partner-team.functions";
 
 export const Route = createFileRoute("/_authenticated/parceiro/equipe")({
   staticData: { sitemap: false },
@@ -62,17 +65,47 @@ function PartnerTeam() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["employees"] }),
   });
 
+  const deactivateFn = useServerFn(deactivateEmployee);
+  const accessFn = useServerFn(createEmployeeAccess);
+  const salesFn = useServerFn(setEmployeeSales);
+  const listSalesFn = useServerFn(listEmployeeSales);
+  const [accessFor, setAccessFor] = useState<string | null>(null);
+  const [access, setAccess] = useState({ email: "", password: "" });
+
+  const { data: sales } = useQuery({
+    queryKey: ["employee-sales", partner?.id],
+    enabled: !!partner?.id,
+    queryFn: () => listSalesFn(),
+  });
+  const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: ["employees"] });
+    queryClient.invalidateQueries({ queryKey: ["employee-sales"] });
+  };
+
   const remove = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from("employees").update({ status: "inativo" }).eq("id", id);
-      if (error) throw error;
+    mutationFn: (id: string) => deactivateFn({ data: { employeeId: id } }),
+    onSuccess: refresh,
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const grant = useMutation({
+    mutationFn: (id: string) => accessFn({ data: { employeeId: id, ...access } }),
+    onSuccess: () => {
+      toast.success("Acesso criado", { description: "O colaborador já pode entrar com o e-mail e a senha." });
+      setAccessFor(null);
+      setAccess({ email: "", password: "" });
+      refresh();
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["employees"] }),
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const toggleSales = useMutation({
+    mutationFn: (v: { id: string; enabled: boolean }) => salesFn({ data: { employeeId: v.id, enabled: v.enabled } }),
+    onSuccess: refresh,
+    onError: (e: Error) => toast.error(e.message),
   });
 
   return (
     <div>
-      <PageHeader title="Equipe" description="Colaboradores que podem validar cartões" />
+      <PageHeader title="Equipe" description="Cada colaborador pode ter seu próprio login para validar cartões e vender planos" />
 
       <div className="grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-card md:grid-cols-4">
         <div>
@@ -114,16 +147,31 @@ function PartnerTeam() {
             <tr>
               <th className="p-3">Nome</th>
               <th className="p-3">Função</th>
+              <th className="p-3">Login</th>
               <th className="p-3">Validar</th>
+              <th className="p-3">Vender</th>
               <th className="p-3">Status</th>
               <th className="p-3" />
             </tr>
           </thead>
           <tbody>
-            {(employees ?? []).map((e) => (
+            {(employees ?? []).map((e) => {
+              const sale = sales?.find((x) => x.user_id === e.user_id);
+              const selling = sale?.status === "ativo";
+              return (
+              <Fragment key={e.id}>
               <tr key={e.id} className="border-b border-border/60 last:border-0">
                 <td className="p-3 font-medium">{e.name}</td>
                 <td className="p-3 text-muted-foreground">{e.role ?? "—"}</td>
+                <td className="p-3">
+                  {e.user_id ? (
+                    <span className="text-xs text-muted-foreground">{e.email}</span>
+                  ) : e.status === "ativo" ? (
+                    <Button size="sm" variant="outline" onClick={() => setAccessFor(accessFor === e.id ? null : e.id)}>
+                      Criar acesso
+                    </Button>
+                  ) : "—"}
+                </td>
                 <td className="p-3">
                   <Button
                     size="sm"
@@ -132,6 +180,18 @@ function PartnerTeam() {
                   >
                     {e.can_validate ? "Permitido" : "Bloqueado"}
                   </Button>
+                </td>
+                <td className="p-3">
+                  {e.user_id && e.status === "ativo" ? (
+                    <Button
+                      size="sm"
+                      variant={selling ? "default" : "outline"}
+                      disabled={toggleSales.isPending}
+                      onClick={() => toggleSales.mutate({ id: e.id, enabled: !selling })}
+                    >
+                      {selling ? "Permitido" : "Bloqueado"}
+                    </Button>
+                  ) : <span className="text-xs text-muted-foreground">—</span>}
                 </td>
                 <td className="p-3 text-xs uppercase">{e.status}</td>
                 <td className="p-3 text-right">
@@ -142,7 +202,28 @@ function PartnerTeam() {
                   ) : null}
                 </td>
               </tr>
-            ))}
+              {accessFor === e.id ? (
+                <tr key={e.id + "-access"} className="border-b border-border/60 bg-muted/40">
+                  <td colSpan={7} className="p-3">
+                    <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto] md:items-end">
+                      <div>
+                        <Label>E-mail de acesso</Label>
+                        <Input className="mt-1" type="email" value={access.email} onChange={(ev) => setAccess({ ...access, email: ev.target.value })} />
+                      </div>
+                      <div>
+                        <Label>Senha (mín. 6 caracteres)</Label>
+                        <PasswordInput className="mt-1" value={access.password} onChange={(ev) => setAccess({ ...access, password: ev.target.value })} />
+                      </div>
+                      <Button disabled={grant.isPending || !access.email || access.password.length < 6} onClick={() => grant.mutate(e.id)}>
+                        {grant.isPending ? "Criando..." : "Salvar acesso"}
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              ) : null}
+              </Fragment>
+              );
+            })}
           </tbody>
         </table>
         {!employees?.length ? (

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Camera, CheckCircle2, XCircle } from "lucide-react";
 import { QrScanner } from "@/components/qr-scanner";
 import { supabase } from "@/integrations/supabase/client";
-import { usePartner } from "@/lib/auth";
+import { useWorkplace } from "@/lib/auth";
 import { PageHeader } from "@/components/shells";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_authenticated/parceiro/validar")({
 });
 
 function ValidateCard() {
-  const { data: partner } = usePartner();
+  const { partner, employee } = useWorkplace();
   const [code, setCode] = useState("");
   const [benefitId, setBenefitId] = useState("");
   const [purchaseAmount, setPurchaseAmount] = useState("");
@@ -112,6 +112,7 @@ function ValidateCard() {
       card_id: card.id,
       customer_id: card.customer_id,
       partner_id: partner.id,
+      employee_id: employee?.id ?? null,
       benefit_id: benefitId || null,
       product_description: product.trim() || null,
       purchase_amount: purchase,
@@ -132,6 +133,8 @@ function ValidateCard() {
   }
 
   if (!partner) return <p className="text-sm text-muted-foreground">Cadastre sua empresa primeiro.</p>;
+  if (employee && !employee.can_validate)
+    return <p className="text-sm text-muted-foreground">Seu acesso para validar cartões está bloqueado. Fale com o responsável do estabelecimento.</p>;
 
   const valid = card?.status === "ativo";
 
