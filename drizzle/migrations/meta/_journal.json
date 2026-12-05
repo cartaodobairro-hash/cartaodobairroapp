@@ -134,6 +134,13 @@
       "when": 1796239766327,
       "tag": "0018_announcements",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796488976699,
+      "tag": "0019_homepage_story_banners",
+      "breakpoints": true
     }
   ]
 }

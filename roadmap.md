@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Criar carrossel público de empresas e descontos com fotos ou vídeos de até 10 segundos, gerenciado em Banners no ADM; validar publicação e visualização sem login.
+
 - [x] Usar link de nova aba e permitir copiar a mensagem de cobrança; cinco testes, compilação automática e cópia real na lista/ficha administrativa validados
 
 - [x] Adicionar cobrança por WhatsApp na lista e ficha dos clientes; mensagem e link verificados com acesso administrativo e no celular, sem envio de mensagens

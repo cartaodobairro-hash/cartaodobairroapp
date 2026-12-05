@@ -119,6 +119,7 @@ export type Database = {
           city: string | null
           clicks: number
           created_at: string
+          discount_percentage: number
           end_date: string | null
           id: string
           image_url: string | null
@@ -132,12 +133,14 @@ export type Database = {
           subtitle: string | null
           title: string
           type: string
+          video_duration: number | null
         }
         ComputedFields: never
         Insert: {
           city?: string | null
           clicks?: number
           created_at?: string
+          discount_percentage?: number
           end_date?: string | null
           id?: string
           image_url?: string | null
@@ -151,11 +154,13 @@ export type Database = {
           subtitle?: string | null
           title: string
           type?: string
+          video_duration?: number | null
         }
         Update: {
           city?: string | null
           clicks?: number
           created_at?: string
+          discount_percentage?: number
           end_date?: string | null
           id?: string
           image_url?: string | null
@@ -169,6 +174,7 @@ export type Database = {
           subtitle?: string | null
           title?: string
           type?: string
+          video_duration?: number | null
         }
         Relationships: [
           {

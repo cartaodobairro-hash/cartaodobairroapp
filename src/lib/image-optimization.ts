@@ -1,4 +1,5 @@
 export const IMAGE_PRESETS = {
+  story: { maxWidth: 1080, maxHeight: 1920, targetBytes: 250 * 1024 },
   banner: { maxWidth: 1600, maxHeight: 900, targetBytes: 250 * 1024 },
   logo: { maxWidth: 512, maxHeight: 512, targetBytes: 150 * 1024 },
   benefit: { maxWidth: 1280, maxHeight: 960, targetBytes: 250 * 1024 },

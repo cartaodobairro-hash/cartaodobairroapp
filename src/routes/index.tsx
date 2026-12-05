@@ -14,9 +14,11 @@ import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand";
 import { brl } from "@/lib/format";
 import logo from "@/assets/cartao-bairro-logo.jpg.asset.json";
+import { HomepageStories, homepageStoriesQuery } from "@/components/homepage-stories";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
+  loader: ({ context }) => context.queryClient.ensureQueryData(homepageStoriesQuery),
   head: () => ({
     meta: [
       { title: "Cartão do Bairro — Desconto de verdade, perto de você" },
@@ -31,6 +33,8 @@ export const Route = createFileRoute("/")({
         content: "Benefícios e descontos reais em empresas parceiras do seu bairro.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: logo.url },
+      { name: "twitter:image", content: logo.url },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -122,6 +126,8 @@ function Landing() {
           />
         </div>
       </section>
+
+      <HomepageStories />
 
       <section className="border-y border-border bg-card py-14">
         <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 md:grid-cols-4">
