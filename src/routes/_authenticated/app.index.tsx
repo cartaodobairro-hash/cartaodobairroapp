@@ -41,6 +41,7 @@ function ClientHome() {
         .from("banners")
         .select("*")
         .eq("status", "ativo")
+        .neq("type", "story")
         .order("sort_order");
       if (error) throw error;
       return data;

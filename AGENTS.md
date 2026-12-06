@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Banner media links use an authenticated function checking active records; keep storage SELECT admin-only to prevent private browsing.
-- Homepage promotional stories reuse banners with type=story; the public read signs only active, in-date story media without accepting arbitrary paths, while storage browsing stays admin-only. Story uploads validate duration and use a portrait image preset so existing in-app banners remain unchanged.
+- Homepage stories have a dedicated /admin/stories screen using the existing banners permission and type=story records; exclude these records from Banners and the client-home carousel. Public reads sign only active, in-date story media, while storage browsing stays admin-only.
 - Seller attribution occurs at signup or authenticated OAuth login; proposal email and CPF must match before linking, without exposing leads publicly.
 - Use the shared PasswordInput for password entry screens so show/hide behavior remains consistent without altering authentication logic.
 - InfinitePay checkout orders identify a specific pending payment; verification and activation must match that payment and its amount before extending a subscription, so renewals cannot double-count or credit the wrong installment.

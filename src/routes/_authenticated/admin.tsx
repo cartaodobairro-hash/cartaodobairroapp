@@ -3,6 +3,7 @@ import {
   Building2,
   CreditCard,
   Images,
+  Clapperboard,
   Megaphone,
   LayoutDashboard,
   ChartNoAxesCombined,
@@ -26,6 +27,7 @@ const items: (NavItem & { module?: StaffModule })[] = [
   { to: "/admin/vendedores", label: "Vendedores", icon: <UserRound className="size-4" />, module: "vendedores" },
   { to: "/admin/categorias", label: "Categorias", icon: <Tags className="size-4" />, module: "categorias" },
   { to: "/admin/banners", label: "Banners", icon: <Images className="size-4" />, module: "banners" },
+  { to: "/admin/stories", label: "Stories da página principal", icon: <Clapperboard className="size-4" />, module: "banners" },
   { to: "/admin/financeiro", label: "Financeiro", icon: <Wallet className="size-4" />, module: "financeiro" },
   {
     to: "/admin/fluxo-de-caixa",

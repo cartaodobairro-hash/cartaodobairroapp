@@ -15,6 +15,7 @@ export const MODULE_LABELS: Record<StaffModule, string> = {
 export function moduleFromPath(path: string): StaffModule | null {
   const seg = path.replace(/^\/admin\/?/, "").split("/")[0] ?? "";
   if (!seg) return null;
+  if (seg === "stories") return "banners";
   if (seg === "fluxo-de-caixa") return "fluxo";
   return (seg in MODULE_LABELS ? seg : null) as StaffModule | null;
 }

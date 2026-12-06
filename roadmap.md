@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Separar Stories da página principal em área própria no ADM, restaurar Banners e preservar o carrossel dos associados; manter stories verticais passando antes do login/cadastro. Menu, formulário e tela móvel conferidos; não foi publicado anúncio real.
+
 - [x] Criar carrossel público de empresas e descontos com fotos ou vídeos de até 10 segundos, gerenciado em Banners no ADM; limites testados, formulário e página sem login conferidos; publicação de anúncio real não testada porque a conta temporária não foi autorizada.
 
 - [x] Usar link de nova aba e permitir copiar a mensagem de cobrança; cinco testes, compilação automática e cópia real na lista/ficha administrativa validados

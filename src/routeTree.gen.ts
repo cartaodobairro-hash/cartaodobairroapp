@@ -33,6 +33,7 @@ import { Route as AuthenticatedAdminFinanceiroRouteImport } from './routes/_auth
 import { Route as AuthenticatedAdminFluxoDeCaixaRouteImport } from './routes/_authenticated/admin.fluxo-de-caixa'
 import { Route as AuthenticatedAdminParceirosRouteImport } from './routes/_authenticated/admin.parceiros'
 import { Route as AuthenticatedAdminPlanosRouteImport } from './routes/_authenticated/admin.planos'
+import { Route as AuthenticatedAdminStoriesRouteImport } from './routes/_authenticated/admin.stories'
 import { Route as AuthenticatedAdminSuporteRouteImport } from './routes/_authenticated/admin.suporte'
 import { Route as AuthenticatedAdminVendedoresRouteImport } from './routes/_authenticated/admin.vendedores'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
@@ -198,6 +199,12 @@ const AuthenticatedAdminPlanosRoute =
   AuthenticatedAdminPlanosRouteImport.update({
     id: '/planos',
     path: '/planos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminStoriesRoute =
+  AuthenticatedAdminStoriesRouteImport.update({
+    id: '/stories',
+    path: '/stories',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminSuporteRoute =
@@ -445,6 +452,7 @@ export interface FileRoutesByFullPath {
   '/admin/fluxo-de-caixa': typeof AuthenticatedAdminFluxoDeCaixaRoute
   '/admin/parceiros': typeof AuthenticatedAdminParceirosRouteWithChildren
   '/admin/planos': typeof AuthenticatedAdminPlanosRoute
+  '/admin/stories': typeof AuthenticatedAdminStoriesRoute
   '/admin/suporte': typeof AuthenticatedAdminSuporteRoute
   '/admin/vendedores': typeof AuthenticatedAdminVendedoresRoute
   '/app/cartao': typeof AuthenticatedAppCartaoRoute
@@ -503,6 +511,7 @@ export interface FileRoutesByTo {
   '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
   '/admin/fluxo-de-caixa': typeof AuthenticatedAdminFluxoDeCaixaRoute
   '/admin/planos': typeof AuthenticatedAdminPlanosRoute
+  '/admin/stories': typeof AuthenticatedAdminStoriesRoute
   '/admin/suporte': typeof AuthenticatedAdminSuporteRoute
   '/admin/vendedores': typeof AuthenticatedAdminVendedoresRoute
   '/app/cartao': typeof AuthenticatedAppCartaoRoute
@@ -568,6 +577,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/fluxo-de-caixa': typeof AuthenticatedAdminFluxoDeCaixaRoute
   '/_authenticated/admin/parceiros': typeof AuthenticatedAdminParceirosRouteWithChildren
   '/_authenticated/admin/planos': typeof AuthenticatedAdminPlanosRoute
+  '/_authenticated/admin/stories': typeof AuthenticatedAdminStoriesRoute
   '/_authenticated/admin/suporte': typeof AuthenticatedAdminSuporteRoute
   '/_authenticated/admin/vendedores': typeof AuthenticatedAdminVendedoresRoute
   '/_authenticated/app/cartao': typeof AuthenticatedAppCartaoRoute
@@ -633,6 +643,7 @@ export interface FileRouteTypes {
     | '/admin/fluxo-de-caixa'
     | '/admin/parceiros'
     | '/admin/planos'
+    | '/admin/stories'
     | '/admin/suporte'
     | '/admin/vendedores'
     | '/app/cartao'
@@ -691,6 +702,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/fluxo-de-caixa'
     | '/admin/planos'
+    | '/admin/stories'
     | '/admin/suporte'
     | '/admin/vendedores'
     | '/app/cartao'
@@ -755,6 +767,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/fluxo-de-caixa'
     | '/_authenticated/admin/parceiros'
     | '/_authenticated/admin/planos'
+    | '/_authenticated/admin/stories'
     | '/_authenticated/admin/suporte'
     | '/_authenticated/admin/vendedores'
     | '/_authenticated/app/cartao'
@@ -981,6 +994,13 @@ declare module '@tanstack/react-router' {
       path: '/planos'
       fullPath: '/admin/planos'
       preLoaderRoute: typeof AuthenticatedAdminPlanosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/stories': {
+      id: '/_authenticated/admin/stories'
+      path: '/stories'
+      fullPath: '/admin/stories'
+      preLoaderRoute: typeof AuthenticatedAdminStoriesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/suporte': {
@@ -1279,6 +1299,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminFluxoDeCaixaRoute: typeof AuthenticatedAdminFluxoDeCaixaRoute
   AuthenticatedAdminParceirosRoute: typeof AuthenticatedAdminParceirosRouteWithChildren
   AuthenticatedAdminPlanosRoute: typeof AuthenticatedAdminPlanosRoute
+  AuthenticatedAdminStoriesRoute: typeof AuthenticatedAdminStoriesRoute
   AuthenticatedAdminSuporteRoute: typeof AuthenticatedAdminSuporteRoute
   AuthenticatedAdminVendedoresRoute: typeof AuthenticatedAdminVendedoresRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -1297,6 +1318,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminParceirosRoute:
     AuthenticatedAdminParceirosRouteWithChildren,
   AuthenticatedAdminPlanosRoute: AuthenticatedAdminPlanosRoute,
+  AuthenticatedAdminStoriesRoute: AuthenticatedAdminStoriesRoute,
   AuthenticatedAdminSuporteRoute: AuthenticatedAdminSuporteRoute,
   AuthenticatedAdminVendedoresRoute: AuthenticatedAdminVendedoresRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
