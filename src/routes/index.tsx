@@ -33,8 +33,6 @@ export const Route = createFileRoute("/")({
         content: "Benefícios e descontos reais em empresas parceiras do seu bairro.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: logo.url },
-      { name: "twitter:image", content: logo.url },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -68,7 +66,7 @@ function Landing() {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
         <BrandLogo />
         <div className="flex items-center gap-2">

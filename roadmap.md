@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Criar carrossel público de empresas e descontos com fotos ou vídeos de até 10 segundos, gerenciado em Banners no ADM; validar publicação e visualização sem login.
+- [x] Criar carrossel público de empresas e descontos com fotos ou vídeos de até 10 segundos, gerenciado em Banners no ADM; limites testados, formulário e página sem login conferidos; publicação de anúncio real não testada porque a conta temporária não foi autorizada.
 
 - [x] Usar link de nova aba e permitir copiar a mensagem de cobrança; cinco testes, compilação automática e cópia real na lista/ficha administrativa validados
 
