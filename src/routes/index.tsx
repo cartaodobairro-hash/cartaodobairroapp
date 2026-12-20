@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   BadgePercent,
@@ -16,9 +16,26 @@ import { brl } from "@/lib/format";
 import logo from "@/assets/cartao-bairro-logo.jpg.asset.json";
 import { HomepageStories, homepageStoriesQuery } from "@/components/homepage-stories";
 
+const publicCategoriesQuery = queryOptions({
+  queryKey: ["public-categories"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("categories")
+      .select("id, name")
+      .eq("status", "ativo")
+      .order("sort_order")
+      .order("name");
+    if (error) throw error;
+    return data;
+  },
+});
+
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
-  loader: ({ context }) => context.queryClient.ensureQueryData(homepageStoriesQuery),
+  loader: ({ context }) => Promise.all([
+    context.queryClient.ensureQueryData(homepageStoriesQuery),
+    context.queryClient.ensureQueryData(publicCategoriesQuery),
+  ]),
   head: () => ({
     meta: [
       { title: "Cartão do Bairro — Desconto de verdade, perto de você" },
@@ -34,6 +51,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: logo.url },
+      { name: "twitter:image", content: logo.url },
     ],
   }),
   component: Landing,
@@ -49,21 +68,7 @@ function Landing() {
     },
   });
 
-  const { data: stats } = useQuery({
-    queryKey: ["public-stats"],
-    queryFn: async () => {
-      const [partners, benefits, categories] = await Promise.all([
-        supabase.from("partners").select("id", { count: "exact", head: true }).eq("status", "aprovado"),
-        supabase.from("benefits").select("id", { count: "exact", head: true }).eq("status", "ativo"),
-        supabase.from("categories").select("id", { count: "exact", head: true }),
-      ]);
-      return {
-        partners: partners.count ?? 0,
-        benefits: benefits.count ?? 0,
-        categories: categories.count ?? 0,
-      };
-    },
-  });
+  const { data: categories } = useSuspenseQuery(publicCategoriesQuery);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-background">
@@ -108,11 +113,23 @@ function Landing() {
               <Link to="/parceria">Sou uma empresa</Link>
             </Button>
           </div>
-          <div className="mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
-            <MiniStat value={stats?.partners ?? 0} label="parceiros" />
-            <MiniStat value={stats?.benefits ?? 0} label="benefícios" />
-            <MiniStat value={stats?.categories ?? 0} label="categorias" />
+          <div className="mt-8 max-w-lg border-l-4 border-primary pl-4">
+            <p className="text-xl font-extrabold text-primary">Consulta por R$ 50</p>
+            <p className="mt-1 text-sm font-semibold text-foreground">Com retorno na nossa parceira.</p>
           </div>
+          {categories.length > 0 && (
+            <div className="mt-5 max-w-lg">
+              <h2 className="text-sm font-bold text-foreground">Categorias de benefícios</h2>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                {categories.map((category) => (
+                  <li key={category.id} className="flex min-w-0 items-center gap-2 break-words">
+                    <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                    {category.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <div className="relative">
@@ -202,15 +219,6 @@ function Landing() {
           </nav>
         </div>
       </footer>
-    </div>
-  );
-}
-
-function MiniStat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="rounded-xl border border-border bg-card p-3">
-      <p className="text-xl font-extrabold text-primary">{value}</p>
-      <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
     </div>
   );
 }
