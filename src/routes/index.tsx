@@ -8,6 +8,23 @@ import {
   ShieldCheck,
   Store,
   Users,
+  HeartPulse,
+  Pill,
+  Smile,
+  Glasses,
+  Scissors,
+  PawPrint,
+  ShoppingBasket,
+  Utensils,
+  Shirt,
+  Wrench,
+  Laptop,
+  Car,
+  Dumbbell,
+  GraduationCap,
+  Sparkles,
+  House,
+  NotebookPen,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -29,6 +46,26 @@ const publicCategoriesQuery = queryOptions({
     return data;
   },
 });
+
+const categoryIcons: Record<string, typeof Store> = {
+  "Saúde": HeartPulse,
+  "Farmácias": Pill,
+  "Odontologia": Smile,
+  "Óticas": Glasses,
+  "Barbearias": Scissors,
+  "Pet Shops": PawPrint,
+  "Mercados": ShoppingBasket,
+  "Alimentação": Utensils,
+  "Moda": Shirt,
+  "Serviços": Wrench,
+  "Tecnologia": Laptop,
+  "Automotivo": Car,
+  "Academia": Dumbbell,
+  "Educação": GraduationCap,
+  "Beleza": Sparkles,
+  "Casa e Construção": House,
+  "Papelaria": NotebookPen,
+};
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -120,15 +157,24 @@ function Landing() {
             <p className="mt-3 text-lg font-semibold text-foreground">Com retorno na nossa parceira.</p>
           </div>
           {categories.length > 0 && (
-            <div className="mt-5 max-w-lg">
-              <h2 className="text-sm font-bold text-foreground">Categorias de benefícios</h2>
-              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                {categories.map((category) => (
-                  <li key={category.id} className="flex min-w-0 items-center gap-2 break-words">
-                    <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                    {category.name}
-                  </li>
-                ))}
+            <div className="mt-7 max-w-lg">
+              <div className="flex items-center gap-3">
+                <span className="h-5 w-1 rounded-full bg-primary" aria-hidden="true" />
+                <h2 className="text-lg font-extrabold tracking-tight text-foreground">Categorias de benefícios</h2>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">Mais economia em cada parte do seu dia.</p>
+              <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {categories.map((category) => {
+                  const Icon = categoryIcons[category.name] ?? Store;
+                  return (
+                    <li key={category.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border bg-card p-3 shadow-card">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                        <Icon className="size-4.5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 break-words text-xs font-semibold leading-snug text-card-foreground">{category.name}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
