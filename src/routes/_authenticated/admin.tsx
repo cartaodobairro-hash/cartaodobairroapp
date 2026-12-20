@@ -49,7 +49,7 @@ function AdminLayout() {
   const access = useAdminAccess();
   const { pathname } = useLocation();
   const current = moduleFromPath(pathname);
-  const visible = items.filter((i) => !i.module || access.can(i.module));
+  const visible = access.loading ? [] : items.filter((i) => !i.module || access.can(i.module));
   const blocked = !access.loading && (current ? !access.can(current) : !access.isAdmin && !access.isStaff);
 
   return (

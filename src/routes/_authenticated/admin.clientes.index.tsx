@@ -101,7 +101,7 @@ function AdminCustomers() {
 
   const userIds = (customers ?? []).map((c) => c.user_id).filter(Boolean);
 
-  const { data: profiles } = useQuery({
+  const { data: profiles, isLoading: isLoadingProfiles } = useQuery({
     queryKey: ["admin-customer-profiles", userIds.join(",")],
     enabled: userIds.length > 0,
     queryFn: async () => {
@@ -119,7 +119,8 @@ function AdminCustomers() {
     [profiles],
   );
 
-  const rows = (customers ?? []).filter((c) => {
+  const isLoadingRows = customers === undefined || isLoadingRoles || (userIds.length > 0 && isLoadingProfiles);
+  const rows = (isLoadingRows ? [] : (customers ?? [])).filter((c) => {
     if (!term.trim()) return true;
     const p = byUser[c.user_id];
     const hay = [p?.name, p?.cpf, p?.email, firstOf(c.cards)?.card_number, c.city, c.neighborhood]
@@ -144,7 +145,21 @@ function AdminCustomers() {
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-card">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[1744px] table-fixed text-sm">
+          <colgroup>
+            <col className="w-44" />
+            <col className="w-36" />
+            <col className="w-28" />
+            <col className="w-28" />
+            <col className="w-24" />
+            <col className="w-32" />
+            <col className="w-32" />
+            <col className="w-32" />
+            <col className="w-28" />
+            <col className="w-24" />
+            <col className="w-28" />
+            <col className="w-[500px]" />
+          </colgroup>
           <thead className="border-b border-border text-left text-xs uppercase text-muted-foreground">
             <tr>
               <th className="p-3">Cliente</th>
@@ -162,6 +177,9 @@ function AdminCustomers() {
             </tr>
           </thead>
           <tbody>
+            {isLoadingRows ? (
+              <tr><td colSpan={12} className="h-24 p-3 text-sm text-muted-foreground">Carregando clientes...</td></tr>
+            ) : null}
             {rows.map((c) => {
               const p = byUser[c.user_id];
               const sub = [...(c.subscriptions ?? [])].sort(
@@ -271,7 +289,7 @@ function AdminCustomers() {
             })}
           </tbody>
         </table>
-        {!rows.length ? (
+        {!isLoadingRows && !rows.length ? (
           <p className="p-4 text-sm text-muted-foreground">Nenhum cliente encontrado.</p>
         ) : null}
       </div>

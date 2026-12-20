@@ -58,7 +58,7 @@ export function PanelShell({
   const signOut = useSignOut();
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className="hidden w-64 shrink-0 flex-col justify-between bg-sidebar p-4 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between bg-sidebar p-4 md:flex">
         <div>
           <BrandLogo onDark className="mb-1" />
           <p className="mb-6 pl-11 text-[11px] font-semibold uppercase tracking-widest text-primary">
@@ -91,7 +91,7 @@ export function PanelShell({
             <LogOut className="size-4" />
           </Button>
         </header>
-        <div className="no-scrollbar flex gap-1 overflow-x-auto border-b border-border bg-card px-2 py-2 md:hidden">
+        <div className="no-scrollbar flex min-h-11 gap-1 overflow-x-auto border-b border-border bg-card px-2 py-2 md:hidden">
           {items.map((item) => (
             <Link
               key={String(item.to)}

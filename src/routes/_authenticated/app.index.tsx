@@ -124,7 +124,7 @@ function ClientHome() {
     <div className="space-y-6 px-4 pt-5">
       <div className="flex items-center justify-between">
         <BrandLogo />
-        <div className="flex items-center gap-2"><span className="text-xs text-muted-foreground">Olá, {firstName}</span><NotificationBell /></div>
+        <div className="flex items-center gap-2"><span className="min-w-24 text-right text-xs text-muted-foreground">Olá, {firstName}</span><NotificationBell /></div>
       </div>
 
       <Link to="/app/cartao" className="block">
@@ -146,45 +146,61 @@ function ClientHome() {
         </div>
       </Link>
 
-      {banners?.length ? (
+      {banners === undefined || banners.length > 0 ? (
         <div
           ref={bannerCarouselRef}
+          role="region"
           aria-label="Banners em destaque"
+          aria-busy={banners === undefined}
           className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4"
         >
-          {banners.map((b) => {
+          {banners === undefined ? (
+            <div className="min-w-[80%] max-w-[420px] snap-start" aria-hidden="true">
+              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+                <div className="aspect-[2/1] w-full bg-muted" />
+                <div className="h-28 space-y-2 p-4">
+                  <div className="h-3 w-16 rounded bg-muted" />
+                  <div className="h-5 w-2/3 rounded bg-muted" />
+                  <div className="h-4 w-full rounded bg-muted" />
+                </div>
+              </div>
+            </div>
+          ) : banners.map((b, index) => {
             const url = b.image_url ? bannerMedia?.[b.image_url] : undefined;
             const content = (
               <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-                {url ? (
-                  b.media_type === "video" ? (
-                    <video
-                      src={url}
-                      className="aspect-[2/1] w-full object-cover"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    />
-                  ) : (
-                    <img
-                      src={url}
-                      alt={b.title}
-                      loading="lazy"
-                      decoding="async"
-                      width={1200}
-                      height={600}
-                      className="aspect-[2/1] w-full object-cover"
-                    />
-                  )
-                ) : null}
-                <div className="p-4">
+                <div className="aspect-[2/1] w-full overflow-hidden bg-muted">
+                  {url ? (
+                    b.media_type === "video" ? (
+                      <video
+                        src={url}
+                        className="size-full object-cover"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                      />
+                    ) : (
+                      <img
+                        src={url}
+                        alt={b.title}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : "low"}
+                        decoding="async"
+                        width={1200}
+                        height={600}
+                        className="size-full object-cover"
+                      />
+                    )
+                  ) : null}
+                </div>
+                <div className="flex h-28 flex-col p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
                     {b.type}
                   </p>
-                  <p className="mt-1 font-bold">{b.title}</p>
+                  <p className="mt-1 line-clamp-1 font-bold">{b.title}</p>
                   {b.subtitle ? (
-                    <p className="text-xs text-muted-foreground">{b.subtitle}</p>
+                    <p className="line-clamp-2 text-xs text-muted-foreground">{b.subtitle}</p>
                   ) : null}
                 </div>
               </div>
@@ -204,6 +220,7 @@ function ClientHome() {
         </div>
       ) : null}
 
+      {categories === undefined ? null : <>
       <section>
         <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted-foreground">
           Categorias
@@ -262,6 +279,7 @@ function ClientHome() {
           ) : null}
         </div>
       </section>
+      </>}
 
       {customer?.plans ? (
         <p className="pb-2 text-center text-xs text-muted-foreground">

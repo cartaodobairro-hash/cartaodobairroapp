@@ -18,6 +18,13 @@ export function useApprovedPartnerLogos(paths: (string | null | undefined)[]) {
 }
 
 export function PartnerLogo({ name, url }: { name: string; url: string | undefined }) {
-  if (!url) return null;
-  return <img src={url} alt={`Logo de ${name}`} loading="lazy" decoding="async" width={44} height={44} className="size-11 shrink-0 rounded-md border border-border bg-card object-contain" />;
+  return (
+    <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-card text-sm font-bold text-muted-foreground">
+      {url ? (
+        <img src={url} alt={`Logo de ${name}`} loading="lazy" decoding="async" width={44} height={44} className="size-full object-contain" />
+      ) : (
+        <span aria-hidden="true">{name.trim().charAt(0).toUpperCase() || "•"}</span>
+      )}
+    </span>
+  );
 }
