@@ -150,8 +150,8 @@ function Landing() {
                 Quero meu cartão <ArrowRight className="size-4" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/parceria">Sou uma empresa</Link>
+            <Button asChild size="lg" variant="outline" className="h-auto min-h-14 w-full whitespace-normal px-6 py-4 text-base font-bold sm:w-auto sm:px-8">
+              <Link to="/parceria">CADASTRAR MINHA EMPRESA GRÁTIS</Link>
             </Button>
           </div>
           <section aria-label="Consulta Médica" className="relative mt-8 max-w-lg overflow-hidden rounded-3xl border border-primary/25 bg-ink text-ink-foreground shadow-float">
