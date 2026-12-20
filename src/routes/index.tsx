@@ -113,9 +113,11 @@ function Landing() {
               <Link to="/parceria">Sou uma empresa</Link>
             </Button>
           </div>
-          <div className="mt-8 max-w-lg border-l-4 border-primary pl-4">
-            <p className="text-xl font-extrabold text-primary">Consulta por R$ 50</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">Com retorno na nossa parceira.</p>
+          <div className="mt-8 max-w-lg rounded-2xl border border-primary/20 bg-accent p-5 md:p-6">
+            <p className="text-3xl font-extrabold leading-tight tracking-tight text-primary md:text-4xl">
+              Consulta médica por <span className="whitespace-nowrap">R$ 50</span>
+            </p>
+            <p className="mt-3 text-lg font-semibold text-foreground">Com retorno na nossa parceira.</p>
           </div>
           {categories.length > 0 && (
             <div className="mt-5 max-w-lg">
@@ -132,7 +134,7 @@ function Landing() {
           )}
         </div>
 
-        <div className="relative">
+        <div className="relative mx-auto w-full max-w-[260px] md:max-w-[340px]">
           <div className="absolute -inset-6 rounded-[2.5rem] bg-primary/15 blur-3xl" aria-hidden />
           <img
             src={logo.url}
