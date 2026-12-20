@@ -27,11 +27,13 @@ import {
   NotebookPen,
   Stethoscope,
   Check,
+  MessageCircle,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand";
 import { brl } from "@/lib/format";
+import { supportWhatsappLink } from "@/lib/support";
 import logo from "@/assets/cartao-bairro-logo.jpg.asset.json";
 import { HomepageStories, homepageStoriesQuery } from "@/components/homepage-stories";
 
@@ -287,6 +289,16 @@ function Landing() {
           </nav>
         </div>
       </footer>
+      <a
+        href={supportWhatsappLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conversar no WhatsApp do Cartão do Bairro"
+        className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex min-h-14 items-center gap-2.5 rounded-full border border-primary-foreground/20 bg-primary px-5 py-3 text-primary-foreground shadow-float transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:right-6 md:bottom-6"
+      >
+        <MessageCircle className="size-6 shrink-0" aria-hidden="true" />
+        <span className="text-sm font-bold">WhatsApp</span>
+      </a>
     </div>
   );
 }
