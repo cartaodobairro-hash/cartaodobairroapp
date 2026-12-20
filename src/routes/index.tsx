@@ -25,6 +25,8 @@ import {
   Sparkles,
   House,
   NotebookPen,
+  Stethoscope,
+  Check,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -150,12 +152,30 @@ function Landing() {
               <Link to="/parceria">Sou uma empresa</Link>
             </Button>
           </div>
-          <div className="mt-8 max-w-lg rounded-2xl border border-primary/20 bg-accent p-5 md:p-6">
-            <p className="text-3xl font-extrabold leading-tight tracking-tight text-primary md:text-4xl">
-              Consulta médica por <span className="whitespace-nowrap">R$ 50</span>
-            </p>
-            <p className="mt-3 text-lg font-semibold text-foreground">Com retorno na nossa parceira.</p>
-          </div>
+          <section aria-label="Consulta Médica" className="relative mt-8 max-w-lg overflow-hidden rounded-3xl border border-primary/25 bg-ink text-ink-foreground shadow-float">
+            <div className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
+            <div className="relative p-6 md:p-7">
+              <div className="flex items-center gap-3">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
+                  <Stethoscope className="size-6" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Saúde perto de você</span>
+              </div>
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight md:text-4xl">Consulta Médica</h2>
+              <div className="mt-3 flex items-baseline gap-3">
+                <span className="text-base text-ink-foreground/75">por</span>
+                <span className="whitespace-nowrap text-5xl font-extrabold tracking-tight text-primary md:text-6xl">
+                  <span className="mr-1.5 text-2xl font-semibold">R$</span>50
+                </span>
+              </div>
+            </div>
+            <div className="relative flex items-center gap-3 border-t border-ink-foreground/10 bg-ink-foreground/5 px-6 py-4 md:px-7">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <Check className="size-4" aria-hidden="true" />
+              </span>
+              <p className="text-sm font-semibold md:text-base">Com retorno na nossa parceira.</p>
+            </div>
+          </section>
           {categories.length > 0 && (
             <div className="mt-7 max-w-lg">
               <div className="flex items-center gap-3">
