@@ -7,7 +7,7 @@ import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/com
 import { getHomepageStories } from "@/lib/homepage-stories.functions";
 
 export const homepageStoriesQuery = queryOptions({
-  queryKey: ["homepage-stories"], queryFn: () => getHomepageStories(), staleTime: 1000 * 60 * 10,
+  queryKey: ["homepage-stories"], queryFn: () => getHomepageStories(), staleTime: 1000 * 60 * 4,
 });
 
 function StoryVideo({ src, paused }: { src: string; paused: boolean }) {

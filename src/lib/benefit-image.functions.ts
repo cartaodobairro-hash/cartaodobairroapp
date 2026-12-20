@@ -40,7 +40,7 @@ export const getActiveBenefitImages = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error: signError } = await supabaseAdmin.storage.from("benefit-images")
-      .createSignedUrls(allowed, 60 * 60 * 24);
+      .createSignedUrls(allowed, 60 * 5);
     if (signError) throw new Error("Não foi possível carregar as imagens dos benefícios.");
 
     return Object.fromEntries((data ?? []).flatMap((item) =>

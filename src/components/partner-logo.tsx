@@ -8,7 +8,7 @@ export function useApprovedPartnerLogos(paths: (string | null | undefined)[]) {
   return useQuery({
     queryKey: ["approved-partner-logos", clean.slice().sort().join("|")],
     enabled: clean.length > 0,
-    staleTime: 23 * 60 * 60 * 1000,
+    staleTime: 4 * 60 * 1000,
     queryFn: async () => {
       const external = Object.fromEntries(clean.filter((path) => /^https?:\/\//i.test(path)).map((path) => [path, path]));
       const stored = clean.filter((path) => !/^https?:\/\//i.test(path));

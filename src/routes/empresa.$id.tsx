@@ -121,7 +121,7 @@ function PartnerPage() {
   const { data: benefitImages } = useQuery({
     queryKey: ["active-benefit-images", imagePaths.slice().sort().join("|")],
     enabled: imagePaths.length > 0,
-    staleTime: 23 * 60 * 60 * 1000,
+    staleTime: 4 * 60 * 1000,
     queryFn: () => fetchBenefitImages({ data: imagePaths }),
   });
 

@@ -27,7 +27,7 @@ export const getHomepageStories = createServerFn({ method: "GET" }).handler(asyn
   if (!paths.length) return [];
   // Sign only media referenced by active public stories, never arbitrary caller paths.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: signed, error: signError } = await supabaseAdmin.storage.from("banners").createSignedUrls(paths, 3600);
+  const { data: signed, error: signError } = await supabaseAdmin.storage.from("banners").createSignedUrls(paths, 60 * 5);
   if (signError) throw new Error("Não foi possível carregar as imagens.");
   const urls = new Map((signed ?? []).flatMap((item) => item.path && item.signedUrl && !item.error ? [[item.path, item.signedUrl] as const] : []));
   return stories.flatMap((item) => {

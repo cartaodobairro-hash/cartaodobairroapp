@@ -53,7 +53,7 @@ function ClientHome() {
   const { data: bannerMedia } = useQuery({
     queryKey: ["active-banner-media", mediaPaths.slice().sort().join("|")],
     enabled: mediaPaths.length > 0,
-    staleTime: 23 * 60 * 60 * 1000,
+    staleTime: 4 * 60 * 1000,
     queryFn: async () => {
       const external = Object.fromEntries(mediaPaths.filter((path) => /^https?:\/\//i.test(path)).map((path) => [path, path]));
       return { ...external, ...await fetchBannerMedia({ data: mediaPaths.filter((path) => !/^https?:\/\//i.test(path)) }) };

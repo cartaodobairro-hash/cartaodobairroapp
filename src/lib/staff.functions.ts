@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { EMAIL_ALREADY_REGISTERED, normalizeEmail, registrationError } from "./registration";
+import { assertStaffPermissionsWithin } from "./staff-access";
 
 export const STAFF_MODULES = [
   "planos", "parceiros", "clientes", "assinaturas", "vendedores", "categorias",
@@ -18,6 +19,7 @@ async function assertCanManage(context: { supabase: any; userId: string }) {
   ]);
   const ok = !!role || (staff?.status === "ativo" && (staff.permissions as Record<string, string>)?.["equipe"] === "edit");
   if (!ok) throw new Error("Você não tem permissão para gerenciar colaboradores.");
+  return role ? null : (staff.permissions as Record<string, string>);
 }
 
 export const createStaffMember = createServerFn({ method: "POST" })
@@ -31,7 +33,8 @@ export const createStaffMember = createServerFn({ method: "POST" })
     }).parse(input),
   )
   .handler(async ({ data, context }) => {
-    await assertCanManage(context);
+    const allowedPermissions = await assertCanManage(context);
+    if (allowedPermissions) assertStaffPermissionsWithin(data.permissions, allowedPermissions);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = normalizeEmail(data.email);
     const { data: exists, error: emailError } = await supabaseAdmin.rpc("account_email_exists", { _email: email });
@@ -75,7 +78,8 @@ export const updateStaffMember = createServerFn({ method: "POST" })
     }).parse(input),
   )
   .handler(async ({ data, context }) => {
-    await assertCanManage(context);
+    const allowedPermissions = await assertCanManage(context);
+    if (allowedPermissions) assertStaffPermissionsWithin(data.permissions, allowedPermissions);
     if (data.userId === context.userId) throw new Error("Você não pode alterar as próprias permissões.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: target } = await supabaseAdmin.from("staff_members").select("user_id").eq("user_id", data.userId).maybeSingle();

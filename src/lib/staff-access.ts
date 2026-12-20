@@ -20,6 +20,15 @@ export function moduleFromPath(path: string): StaffModule | null {
   return (seg in MODULE_LABELS ? seg : null) as StaffModule | null;
 }
 
+export function assertStaffPermissionsWithin(requested: Record<string, string>, allowed: Record<string, string>) {
+  for (const [module, level] of Object.entries(requested)) {
+    const allowedLevel = allowed[module];
+    if (allowedLevel !== "edit" && (level === "edit" || allowedLevel !== "view")) {
+      throw new Error("Você só pode atribuir permissões que já possui.");
+    }
+  }
+}
+
 /** Acesso ao painel administrativo: administrador completo ou colaborador com telas liberadas. */
 export function useAdminAccess() {
   const { user } = useAuth();

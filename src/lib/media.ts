@@ -3,8 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { optimizeImageFile, type ImagePreset } from "@/lib/image-optimization";
 
 const isExternal = (v: string) => /^https?:\/\//i.test(v);
-const SIGNED_URL_SECONDS = 60 * 60 * 24;
-const MEDIA_STALE_TIME = 1000 * 60 * 60 * 23;
+const SIGNED_URL_SECONDS = 60 * 5;
+const MEDIA_STALE_TIME = 1000 * 60 * 4;
 const IMMUTABLE_CACHE_SECONDS = "31536000";
 
 /** Resolve storage paths (or external URLs) into displayable URLs. */

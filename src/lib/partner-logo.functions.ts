@@ -27,7 +27,7 @@ export const getApprovedPartnerLogos = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error: signError } = await supabaseAdmin.storage
       .from("partner-logos")
-      .createSignedUrls(allowed, 60 * 60 * 24);
+      .createSignedUrls(allowed, 60 * 5);
     if (signError) throw new Error("Não foi possível carregar as logos dos parceiros.");
 
     return Object.fromEntries(

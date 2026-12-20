@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { CPF_ALREADY_REGISTERED, PHONE_ALREADY_REGISTERED, EMAIL_ALREADY_REGISTERED, normalizeEmail } from "./registration";
+import { CPF_ALREADY_REGISTERED, EMAIL_ALREADY_REGISTERED, normalizeEmail } from "./registration";
 
 // Return no account details; the same check covers every registration screen.
 export const checkRegistrationEmail = createServerFn({ method: "POST" })
@@ -17,10 +17,6 @@ export const checkRegistrationEmail = createServerFn({ method: "POST" })
       if (cpfError) throw new Error("Não foi possível verificar o CPF. Tente novamente.");
       if (cpfExists) throw new Error(CPF_ALREADY_REGISTERED);
     }
-    if (data.phone && data.phone.replace(/\D/g, "").length >= 10) {
-      const { data: phoneExists, error: phoneError } = await supabaseAdmin.rpc("account_phone_exists", { _phone: data.phone });
-      if (phoneError) throw new Error("Não foi possível verificar o telefone. Tente novamente.");
-      if (phoneExists) throw new Error(PHONE_ALREADY_REGISTERED);
-    }
+    // Telefone duplicado é bloqueado somente no cadastro pelo banco, sem consulta pública de contas.
     return { ok: true };
   });

@@ -141,6 +141,13 @@
       "when": 1796488976699,
       "tag": "0019_homepage_story_banners",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797797283960,
+      "tag": "0020_secure_membership_partner_and_team_permissions",
+      "breakpoints": true
     }
   ]
 }
