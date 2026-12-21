@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/shells";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { WhatsappBillingButton } from "@/components/whatsapp-billing-button";
-import { brl, dateBR, firstOf, maskCpf, waLink } from "@/lib/format";
+import { brl, dateBR, firstOf, maskCpf, maskPhone, waLink } from "@/lib/format";
 import { isAdminRole, useRoles } from "@/lib/auth";
 import { deleteCustomerAccount, grantImmediateAccess } from "@/lib/account.functions";
 import {
@@ -83,7 +83,7 @@ function AdminCustomers() {
     onError: (error: Error) => toast.error("Não foi possível liberar", { description: error.message }),
   });
 
-  const { data: customers } = useQuery({
+  const { data: customers, isError: customersFailed, refetch: refetchCustomers } = useQuery({
     queryKey: ["admin-customers"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -101,7 +101,7 @@ function AdminCustomers() {
 
   const userIds = (customers ?? []).map((c) => c.user_id).filter(Boolean);
 
-  const { data: profiles, isLoading: isLoadingProfiles } = useQuery({
+  const { data: profiles, isLoading: isLoadingProfiles, isError: profilesFailed, refetch: refetchProfiles } = useQuery({
     queryKey: ["admin-customer-profiles", userIds.join(",")],
     enabled: userIds.length > 0,
     queryFn: async () => {
@@ -118,6 +118,10 @@ function AdminCustomers() {
     () => Object.fromEntries((profiles ?? []).map((p) => [p.id, p])),
     [profiles],
   );
+
+  if (customersFailed || profilesFailed) {
+    return <div><PageHeader title="Clientes" description="Cadastros e contatos dos clientes" /><div role="alert" className="space-y-3"><p>Não foi possível carregar os dados e contatos dos clientes.</p><Button onClick={() => { void refetchCustomers(); if (userIds.length) void refetchProfiles(); }}>Tentar novamente</Button></div></div>;
+  }
 
   const isLoadingRows = customers === undefined || isLoadingRoles || (userIds.length > 0 && isLoadingProfiles);
   const rows = (isLoadingRows ? [] : (customers ?? [])).filter((c) => {
@@ -192,8 +196,19 @@ function AdminCustomers() {
               return (
                 <tr key={c.id} className="border-b border-border/60 last:border-0">
                   <td className="p-3">
-                    <p className="font-semibold">{p?.name || "Sem nome"}</p>
-                    <p className="text-xs text-muted-foreground">{p?.email ?? "—"}</p>
+                    <Link to="/admin/clientes/$id" params={{ id: c.id }} className="font-semibold text-primary underline-offset-4 hover:underline">
+                      {p?.name || "Sem nome"}
+                    </Link>
+                    <p className="break-all text-xs text-muted-foreground">{p?.email ?? "—"}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{p?.whatsapp || p?.phone ? maskPhone(p.whatsapp || p.phone || "") : "Contato não informado"}</p>
+                    <Link to="/admin/clientes/$id" params={{ id: c.id }} className="mt-2 block text-xs font-semibold text-primary">Ver cadastro</Link>
+                    {(p?.whatsapp || p?.phone) ? (
+                      <Button asChild variant="outline" size="sm" className="mt-2">
+                        <a href={waLink(p.whatsapp || p.phone)} target="_blank" rel="noopener noreferrer" aria-label={`Conversar no WhatsApp com ${p.name || "cliente"}`}>
+                          <MessageCircle className="size-4" /> WhatsApp
+                        </a>
+                      </Button>
+                    ) : null}
                   </td>
                   <td className="p-3 text-xs">{c.sellers?.name ?? "—"}</td>
                   <td className="p-3 font-mono text-xs">{p?.cpf ? maskCpf(p.cpf) : "—"}</td>
@@ -247,20 +262,6 @@ function AdminCustomers() {
                           onClick={() => grantMutation.mutate(c.id)}
                         >
                           Liberar acesso imediato (30 dias)
-                        </Button>
-                      ) : null}
-                      {(p?.whatsapp || p?.phone) ? (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Conversar no WhatsApp com ${p?.name || "cliente"}`}
-                          title="Conversar no WhatsApp"
-                          onClick={() =>
-                            window.open(waLink(p?.whatsapp || p?.phone), "_blank", "noopener,noreferrer")
-                          }
-                        >
-                          <MessageCircle className="size-4" />
                         </Button>
                       ) : null}
                       <Link

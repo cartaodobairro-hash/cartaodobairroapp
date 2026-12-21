@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { brl, dateBR, dateTimeBR, firstOf, maskCpf, maskPhone, waLink } from "@/lib/format";
 import { isAdminRole, useRoles } from "@/lib/auth";
+import { useAdminAccess } from "@/lib/staff-access";
 import { StatusPill } from "./admin.clientes.index";
 
 
@@ -71,6 +72,7 @@ function AdminCustomerDetail() {
   const queryClient = useQueryClient();
   const { data: roles } = useRoles();
   const isAdmin = isAdminRole(roles);
+  const access = useAdminAccess();
   const [granting, setGranting] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingSub, setSavingSub] = useState(false);
@@ -99,7 +101,7 @@ function AdminCustomerDetail() {
     queryClient.invalidateQueries({ queryKey: ["admin-customers"] });
   };
 
-  const { data } = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ["admin-customer", id],
     queryFn: async () => {
       const { data: customer, error } = await supabase
@@ -111,11 +113,13 @@ function AdminCustomerDetail() {
         .maybeSingle();
       if (error) throw error;
       if (!customer) return null;
-      const { data: profile } = await supabase
+      const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("*")
         .eq("id", customer.user_id)
         .maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile) throw new Error("Cadastro indisponível");
       const { data: plans } = await supabase
         .from("plans")
         .select("id, name, price, period, max_dependents")
@@ -123,6 +127,10 @@ function AdminCustomerDetail() {
       return { customer, profile, plans: plans ?? [] };
     },
   });
+
+  if (isError) {
+    return <div role="alert" className="space-y-3"><p>Não foi possível carregar os dados cadastrais do cliente.</p><Button onClick={() => void refetch()}>Tentar novamente</Button></div>;
+  }
 
   if (!data?.customer) {
     return <p className="text-sm text-muted-foreground">Carregando cliente...</p>;
@@ -511,7 +519,7 @@ function AdminCustomerDetail() {
           >
             <MessageCircle className="size-4" /> Conversar no WhatsApp
           </Button>
-          {isAdmin ? (
+          {access.can("clientes") ? (
             <WhatsappBillingButton
               name={profile?.name ?? null}
               phone={whatsappPhone}

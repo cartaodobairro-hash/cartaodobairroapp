@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Conferir acesso de Breno à lista, dados cadastrais e contatos dos clientes; cadastro, conversa e cobrança validados em 1280 e 411 px na conta administrativa. Botões próximos ao nome; falha simulada mostra aviso e nova tentativa.
+- [ ] Confirmar o desaparecimento relatado no aparelho de Breno após publicar os ajustes — não reproduzido na sessão de teste; aguarda teste no aparelho.
+
 - [x] Separar Stories da página principal em área própria no ADM, restaurar Banners e preservar o carrossel dos associados; manter stories verticais passando antes do login/cadastro. Menu, formulário e tela móvel conferidos; não foi publicado anúncio real.
 
 - [x] Criar carrossel público de empresas e descontos com fotos ou vídeos de até 10 segundos, gerenciado em Banners no ADM; limites testados, formulário e página sem login conferidos; publicação de anúncio real não testada porque a conta temporária não foi autorizada.
