@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { fitImageDimensions, IMAGE_PRESETS, optimizedImageName } from "./image-optimization";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fitImageDimensions, IMAGE_PRESETS, optimizedImageName, optimizeImageFile } from "./image-optimization";
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("otimização de imagens", () => {
   it("limita banners a 1600 × 900 sem alterar a proporção", () => {
@@ -24,5 +26,31 @@ describe("otimização de imagens", () => {
   it("mantém a meta de 250 KB para banners e produtos", () => {
     expect(IMAGE_PRESETS.banner.targetBytes).toBe(250 * 1024);
     expect(IMAGE_PRESETS.benefit.targetBytes).toBe(250 * 1024);
+  });
+
+  it.each(["image/png", "image/jpeg"])("comprime %s mesmo quando createImageBitmap falha", async (type) => {
+    vi.stubGlobal("createImageBitmap", vi.fn().mockRejectedValue(new Error("decode failed")));
+    class TestImage {
+      naturalWidth = 2000;
+      naturalHeight = 1000;
+      onload: (() => void) | null = null;
+      set src(value: string) { if (value) this.onload?.(); }
+    }
+    class TestReader {
+      result = "data:image/png;base64,test";
+      onload: (() => void) | null = null;
+      readAsDataURL() { this.onload?.(); }
+    }
+    const drawImage = vi.fn();
+    vi.stubGlobal("Image", TestImage);
+    vi.stubGlobal("FileReader", TestReader);
+    vi.stubGlobal("document", { createElement: () => ({
+      width: 0, height: 0,
+      getContext: () => ({ drawImage }),
+      toBlob: (callback: (blob: Blob) => void) => callback(new Blob(["compressed"], { type: "image/webp" })),
+    }) });
+    const result = await optimizeImageFile(new File(["original"], "logo.png", { type }), "logo");
+    expect(result.type).toBe("image/webp");
+    expect(drawImage).toHaveBeenCalledWith(expect.any(TestImage), 0, 0, 512, 256);
   });
 });

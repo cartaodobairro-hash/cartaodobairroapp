@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Corrigir leitura de JPG e PNG no envio de imagens: alternativa ao createImageBitmap compartilhada por logos, benefícios, banners e stories. Sete testes unitários e seis envios simulados na tela de perfil passaram; arquivo inválido continua bloqueado. Nenhum registro real foi alterado.
+
 - [x] Conferir acesso de Breno à lista, dados cadastrais e contatos dos clientes; cadastro, conversa e cobrança validados em 1280 e 411 px na conta administrativa. Botões próximos ao nome; falha simulada mostra aviso e nova tentativa.
 - [ ] Confirmar o desaparecimento relatado no aparelho de Breno após publicar os ajustes — não reproduzido na sessão de teste; aguarda teste no aparelho.
 

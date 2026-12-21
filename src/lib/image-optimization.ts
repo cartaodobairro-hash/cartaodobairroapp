@@ -59,22 +59,51 @@ function asImageFile(blob: Blob, original: File) {
   });
 }
 
+/** Some mobile browsers reject valid PNG/JPEG files in createImageBitmap. */
+async function decodeImage(file: File): Promise<Dimensions & { source: CanvasImageSource; release: () => void }> {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return { width: bitmap.width, height: bitmap.height, source: bitmap, release: () => bitmap.close() };
+    } catch {
+      // Retry with the browser's ordinary image decoder before rejecting the file.
+    }
+  }
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const reader = new FileReader();
+    const fail = () => {
+      image.onload = null;
+      image.onerror = null;
+      reject(new Error("Não foi possível ler esta imagem. Escolha outro arquivo JPG ou PNG."));
+    };
+    reader.onerror = fail;
+    reader.onabort = fail;
+    reader.onload = () => {
+      if (typeof reader.result !== "string") return fail();
+      image.src = reader.result;
+    };
+    image.onerror = fail;
+    image.onload = () => {
+      image.onload = null;
+      image.onerror = null;
+      resolve({ width: image.naturalWidth, height: image.naturalHeight, source: image, release: () => { image.src = ""; } });
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 /** Compress phone photos in the browser before any network upload. */
 export async function optimizeImageFile(file: File, presetName: ImagePreset) {
   if (!file.type.startsWith("image/") || ["image/gif", "image/svg+xml"].includes(file.type)) {
     return file;
   }
-  if (typeof createImageBitmap !== "function" || typeof document === "undefined") {
+  if (typeof document === "undefined") {
     throw new Error("Seu navegador não consegue otimizar esta imagem. Atualize-o e tente novamente.");
   }
 
   const preset = IMAGE_PRESETS[presetName];
-  let bitmap: ImageBitmap;
-  try {
-    bitmap = await createImageBitmap(file);
-  } catch {
-    throw new Error("Não foi possível ler esta imagem. Escolha outro arquivo JPG ou PNG.");
-  }
+  const bitmap = await decodeImage(file);
 
   try {
     let dimensions = fitImageDimensions(
@@ -94,7 +123,7 @@ export async function optimizeImageFile(file: File, presetName: ImagePreset) {
       if (!context) throw new Error("Canvas indisponível.");
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = "high";
-      context.drawImage(bitmap, 0, 0, dimensions.width, dimensions.height);
+      context.drawImage(bitmap.source, 0, 0, dimensions.width, dimensions.height);
 
       const qualities = pass === 0 ? [0.82, 0.74, 0.66] : [0.7, 0.6];
       for (const quality of qualities) {
@@ -116,6 +145,6 @@ export async function optimizeImageFile(file: File, presetName: ImagePreset) {
     if (error instanceof Error && error.message.startsWith("Não foi possível")) throw error;
     throw new Error("Não foi possível otimizar esta imagem. Tente novamente.");
   } finally {
-    bitmap.close();
+    bitmap.release();
   }
 }
